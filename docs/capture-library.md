@@ -29,7 +29,7 @@ if(MYPROJECT_TENSORSCOPE)
     include(FetchContent)
     FetchContent_Declare(tensorscope
         GIT_REPOSITORY git@github.com:zacharyvincze/tensorscope.git
-        GIT_TAG v0.1.0)
+        GIT_TAG v0.1.1)
     FetchContent_MakeAvailable(tensorscope)
     target_link_libraries(my_tests PRIVATE tensorscope::capture)
     target_compile_definitions(my_tests PRIVATE MYPROJECT_TENSORSCOPE)

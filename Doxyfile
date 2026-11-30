@@ -4,7 +4,7 @@
 PROJECT_NAME           = tensorscope
 PROJECT_BRIEF          = "Capture library for tensor comparison tests"
 # x-release-please-start-version
-PROJECT_NUMBER         = 0.1.0
+PROJECT_NUMBER         = 0.1.1
 # x-release-please-end
 OUTPUT_DIRECTORY       = build/docs
 
