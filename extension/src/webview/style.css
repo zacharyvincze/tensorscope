@@ -291,8 +291,10 @@ kbd {
 .swatch.not-compared { background: var(--ts-not-compared); }
 .swatch.over { background: var(--ts-over); }
 
-/* Panes.padScrollers sets the padding to half the pane, so panning can bring any edge to the centre. */
-.scroller { position: relative; flex: 1; display: flex; overflow: auto; min-height: 0; padding: var(--pad-y, 0) var(--pad-x, 0); }
+/* Panes.padScrollers sizes the padding to half the pane, so panning can bring any edge to the centre.
+   align-self stops the flex row stretching .pad to the pane's height, which would drop the bottom padding. */
+.scroller { position: relative; flex: 1; display: flex; overflow: auto; min-height: 0; }
+.pad { flex: none; align-self: flex-start; padding: var(--pad-y, 0) var(--pad-x, 0); }
 .stage { position: relative; flex: none; }
 .stage canvas { display: block; image-rendering: pixelated; cursor: crosshair; }
 .scroller.panning, .scroller.panning canvas { cursor: grabbing; }

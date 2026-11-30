@@ -76,7 +76,7 @@ export class Panes {
         // The marker lives in a stage with the canvas, so it is placed in image pixels however the
         // canvas is centred.
         const mark = h("div", { className: "mark" });
-        const scroller = h("div", { className: "scroller" }, h("div", { className: "stage" }, canvas, mark));
+        const scroller = h("div", { className: "scroller" }, h("div", { className: "pad" }, h("div", { className: "stage" }, canvas, mark)));
         const el = h("div", { className: "pane", dataset: { pane: k } }, head, scroller);
 
         head.addEventListener("dblclick", (ev) => !(ev.target as Element).closest("button") && this.app.toggleMaximized(k));
@@ -231,9 +231,9 @@ export class Panes {
         return this.panes[this.shown()[0]].scroller;
     }
 
-    /** Where the image sits within a pane's scrolled content, which centres a small image. */
+    /** Where the image sits within a pane's scrolled content, past the padding. */
     static stageOffset(scroller: HTMLElement): { left: number; top: number } {
-        const stage = scroller.firstElementChild as HTMLElement;
+        const stage = scroller.querySelector<HTMLElement>(".stage")!;
         return { left: stage.offsetLeft, top: stage.offsetTop };
     }
 
