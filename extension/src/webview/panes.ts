@@ -308,18 +308,24 @@ export class Panes {
                 scroller.classList.add("panning");
             });
         }
+        const endPan = () => {
+            drag?.scroller.classList.remove("panning");
+            drag = null;
+        };
         window.addEventListener("mousemove", (ev) => {
             if (!drag) return;
+            // A release outside the webview never sends mouseup here, so end the pan once the button is up.
+            if (!(ev.buttons & 1)) return endPan();
             const dx = ev.clientX - drag.x, dy = ev.clientY - drag.y;
             if (Math.abs(dx) + Math.abs(dy) > 3) drag.moved = true;
             if (drag.moved) this.scrollAll(drag.left - dx, drag.top - dy);
         });
         window.addEventListener("mouseup", (ev) => {
             if (!drag) return;
-            drag.scroller.classList.remove("panning");
             if (!drag.moved && ev.target instanceof HTMLCanvasElement) this.app.clickPixel(...pixelAt(ev, ev.target));
-            drag = null;
+            endPan();
         });
+        window.addEventListener("blur", endPan);
     }
 }
 
@@ -327,13 +333,17 @@ export class Panes {
 export function dragging(cursor: string, onMove: (ev: MouseEvent) => void, onEnd: () => void): void {
     document.body.style.cursor = cursor;
     document.body.classList.add("resizing");
+    // A release outside the webview never sends mouseup here, so a move with the button up ends it too.
+    const move = (ev: MouseEvent) => (ev.buttons & 1 ? onMove(ev) : up());
     const up = () => {
-        window.removeEventListener("mousemove", onMove);
+        window.removeEventListener("mousemove", move);
         window.removeEventListener("mouseup", up);
+        window.removeEventListener("blur", up);
         document.body.style.cursor = "";
         document.body.classList.remove("resizing");
         onEnd();
     };
-    window.addEventListener("mousemove", onMove);
+    window.addEventListener("mousemove", move);
     window.addEventListener("mouseup", up);
+    window.addEventListener("blur", up);
 }
