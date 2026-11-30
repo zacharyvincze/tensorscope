@@ -300,7 +300,7 @@ export class App {
         const s = this.panes.firstScroller();
         this.zoom = clamp(Math.floor(Math.min((s.clientWidth - 2) / v.width, (s.clientHeight - 2) / v.height)), ZOOM_MIN, ZOOM_MAX);
         this.panes.applyZoom();
-        this.panes.scrollAll(0, 0);
+        this.centerOn((v.height - 1) / 2, (v.width - 1) / 2);
         this.toolbar.update();
     }
 
