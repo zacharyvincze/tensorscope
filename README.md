@@ -1,5 +1,7 @@
 # tensorscope
 
+[![Release](https://img.shields.io/github/v/release/zacharyvincze/tensorscope?include_prereleases&sort=semver)](https://github.com/zacharyvincze/tensorscope/releases) [![License: MIT](https://img.shields.io/github/license/zacharyvincze/tensorscope)](LICENSE)
+
 Visual debugger for tensor comparison tests. When a test case fails, it writes the reference and actual tensors to disk. The viewer shows reference, actual, difference and pass/fail panes with linked zoom and a per-pixel inspector.
 
 Status: pre-release (0.x). Breaking changes bump the minor version. See [Releases](https://github.com/zacharyvincze/tensorscope/releases) and the [changelog](CHANGELOG.md).
