@@ -291,9 +291,9 @@ kbd {
 .swatch.not-compared { background: var(--ts-not-compared); }
 .swatch.over { background: var(--ts-over); }
 
-/* Flex with auto margins centres an image smaller than its pane and still scrolls a larger one. */
-.scroller { position: relative; flex: 1; display: flex; overflow: auto; min-height: 0; }
-.stage { position: relative; flex: none; margin: auto; }
+/* Panes.padScrollers sets the padding to half the pane, so panning can bring any edge to the centre. */
+.scroller { position: relative; flex: 1; display: flex; overflow: auto; min-height: 0; padding: var(--pad-y, 0) var(--pad-x, 0); }
+.stage { position: relative; flex: none; }
 .stage canvas { display: block; image-rendering: pixelated; cursor: crosshair; }
 .scroller.panning, .scroller.panning canvas { cursor: grabbing; }
 .mark {

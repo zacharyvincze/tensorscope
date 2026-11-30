@@ -48,6 +48,8 @@ export class Panes {
         this.el = h("div", { className: "pane-area" }, this.progress, this.grid, this.message);
         this.grid.addEventListener("mousedown", (ev) => this.dragSplitter(ev));
         new ResizeObserver(() => this.positionSplitters()).observe(this.grid);
+        const padder = new ResizeObserver(() => this.padScrollers());
+        for (const k of PANES) padder.observe(this.panes[k].scroller);
         this.listenForPointer();
     }
 
@@ -188,7 +190,18 @@ export class Panes {
             c.style.width = `${v.width * z}px`;
             c.style.height = `${v.height * z}px`;
         }
+        this.padScrollers();
         this.placeMarks();
+    }
+
+    // Half a pane of padding on every side lets any pixel, edges included, pan to the pane's centre.
+    // Scroll offsets then name the centred image point, so linked panes of any size agree.
+    private padScrollers(): void {
+        for (const k of PANES) {
+            const s = this.panes[k].scroller;
+            s.style.setProperty("--pad-x", `${s.clientWidth / 2}px`);
+            s.style.setProperty("--pad-y", `${s.clientHeight / 2}px`);
+        }
     }
 
     updateHeads(p: Painting, levels: readonly [number, number], manual: boolean): void {
